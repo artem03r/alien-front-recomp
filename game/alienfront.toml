@@ -45,3 +45,7 @@ extra = [
 ]
 
 # [hooks]: see dreamcomp/docs/HOOKS.md.
+[hooks]
+0x8C02A37A = "player_vehicle_input@entry"   # Vehicle::ApplyPlayerInput (local human player only)
+0x8C026EF4 = "vehicle_physics_tick"         # Vehicle::PhysicsTick (vtable[+240], all 4 vehicle subclasses)
+0x8C02AF56 = "vehicle_integrate@exit"       # Vehicle::IntegrateVelocityAndTurnRates (stabilize turret)
