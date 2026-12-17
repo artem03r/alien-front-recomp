@@ -1,0 +1,47 @@
+# Alien Front Online (USA), MK-51171 V1.000 -- dreamcomp game config.
+# Format: dreamcomp/engine/docs/game-config.md. Measured on the owner's disc; never commit disc data.
+
+[game]
+id = "alienfront"
+title = "Alien Front Online"
+region = "USA"
+product = "MK-51171"
+
+[disc]
+sha1_1st_read = "a2128c21731d7719a0b095aa6a2be48eacd30ea5"   # 2,307,169 bytes (USA V1.000)
+
+[binary]
+path = "extracted/fs/1ST_READ.BIN"   # written by dreamcomp/tools/dc.py setup, git-ignored
+load_address = 0x8C010000
+link_address = 0x0C010000
+entry = 0x8C010000
+
+# Katana exception/interrupt vector stubs copied below 0x8C010000 at boot (--suggest-config round 1)
+[[relocations]]  # VBR+0x000 general exception stub (reproduces 0x0C20DD44, 52 bytes)
+source = 0x0C20DD44
+size = 0x34
+dest = 0x8C000000
+
+[[relocations]]  # VBR+0x100 reset/vector stub (reproduces 0x0C20DCB0, 52 bytes)
+source = 0x0C20DCB0
+size = 0x34
+dest = 0x8C000100
+
+[[relocations]]  # VBR+0x400 TLB/cache stub (reproduces 0x0C20DCB0, 52 bytes)
+source = 0x0C20DCB0
+size = 0x34
+dest = 0x8C000400
+
+[[relocations]]  # VBR+0x600 interrupt entry stub (reproduces 0x0C20DCE8, 88 bytes)
+source = 0x0C20DCE8
+size = 0x58
+dest = 0x8C000600
+
+[functions]
+# Indirect call targets reached during 1800-frame boot report (--suggest-config round 1)
+extra = [
+  0x0C09C1EC,  # called 1 time
+  0x0C09C202,  # called 1 time
+]
+
+# [hooks]: see dreamcomp/docs/HOOKS.md.

@@ -1,0 +1,236 @@
+{
+  "$schema": "https://raw.githubusercontent.com/elripalda/RecompLauncher/main/docs/recomplauncher.schema.json",
+  "format": 1,
+  "name": "Alien Front Online: Recompiled",
+  "repo": "YOUR_GITHUB_USER/alien-front-recomp",
+  "inputs": [
+    {
+      "id": "game",
+      "label": "Alien Front Online (USA) disc image (.cue, .gdi, or .chd)",
+      "help": "Supply your own USA Redump disc image (product code MK-51171, v1.001).",
+      "role": "game",
+      "formats": [
+        {
+          "type": "file",
+          "extensions": ["cue", "gdi", "chd"]
+        }
+      ],
+      "check": {
+        "ids": ["MK-51171"]
+      }
+    }
+  ],
+  "start": {
+    "program": ["alien-front-recomp.exe"],
+    "args": [
+      "--disc",
+      "{input:game}",
+      "--window",
+      "--no-launcher",
+      "--settings",
+      "{data}/settings.ini"
+    ]
+  },
+  "config": [
+    {
+      "id": "main",
+      "format": "ini",
+      "file": [
+        {
+          "path": "{data}/settings.ini"
+        }
+      ],
+      "game_path": "disc",
+      "new": {
+        "scale": "2",
+        "aspect": "expanded",
+        "fullscreen": "false",
+        "fps": "auto",
+        "frame_timing": "display",
+        "latency": "standard",
+        "hud_layout": "edges",
+        "rumble": "100",
+        "volume": "100",
+        "clip": "hard"
+      }
+    }
+  ],
+  "folders": {
+    "saves": [
+      {
+        "path": "{data}"
+      }
+    ],
+    "mods": [
+      {
+        "path": "{data}/mods"
+      }
+    ],
+    "textures": [
+      {
+        "path": "{data}/textures"
+      }
+    ]
+  },
+  "saves": [
+    "{data}/vmu_a1.bin",
+    "{data}/settings.ini"
+  ],
+  "settings": [
+    {
+      "id": "scale",
+      "label": "Internal Resolution",
+      "help": "Rendering resolution multiplier (1x = native 640x480, 2x = 1280x960, 4x = 2560x1920, 8x = 5120x3840). Takes effect on next start.",
+      "group": "Graphics",
+      "choices": [
+        { "label": "1x (480p)", "set": { "scale": "1" } },
+        { "label": "2x (960p)", "set": { "scale": "2" } },
+        { "label": "3x (1440p)", "set": { "scale": "3" } },
+        { "label": "4x (1920p)", "set": { "scale": "4" } },
+        { "label": "6x (2880p)", "set": { "scale": "6" } },
+        { "label": "8x (3840p)", "set": { "scale": "8" } }
+      ],
+      "defaults": { "scale": "2" }
+    },
+    {
+      "id": "aspect",
+      "label": "Aspect Ratio",
+      "help": "Original preserves 4:3 framing; Expanded widens the 3D viewport to match the window shape.",
+      "group": "Graphics",
+      "choices": [
+        { "label": "Expanded", "set": { "aspect": "expanded" } },
+        { "label": "Original (4:3)", "set": { "aspect": "original" } }
+      ],
+      "defaults": { "aspect": "expanded" }
+    },
+    {
+      "id": "fullscreen",
+      "label": "Window Mode",
+      "help": "Start in a resizable window or borderless fullscreen.",
+      "group": "Graphics",
+      "choices": [
+        { "label": "Windowed", "set": { "fullscreen": "false" } },
+        { "label": "Fullscreen", "set": { "fullscreen": "true" } }
+      ],
+      "defaults": { "fullscreen": "false" }
+    },
+    {
+      "id": "hud_layout",
+      "label": "HUD Layout",
+      "help": "Anchor HUD elements to screen edges or keep them inside the 4:3 center.",
+      "group": "Graphics",
+      "choices": [
+        { "label": "Expanded (Edges)", "set": { "hud_layout": "edges" } },
+        { "label": "Original (4:3 Center)", "set": { "hud_layout": "center" } }
+      ],
+      "when": { "aspect": "expanded" },
+      "defaults": { "hud_layout": "edges" }
+    },
+    {
+      "id": "fps",
+      "label": "Frame Rate",
+      "help": "Target output frame rate (takes effect on next start).",
+      "group": "Performance",
+      "choices": [
+        { "label": "Auto", "set": { "fps": "auto" } },
+        { "label": "60 FPS", "set": { "fps": "60" } },
+        { "label": "120 FPS", "set": { "fps": "120" } }
+      ],
+      "defaults": { "fps": "auto" }
+    },
+    {
+      "id": "frame_timing",
+      "label": "Frame Timing",
+      "help": "Match display refresh rate or lock to exact 59.94 Hz Dreamcast timing.",
+      "group": "Performance",
+      "advanced": true,
+      "choices": [
+        { "label": "Match Display", "set": { "frame_timing": "display" } },
+        { "label": "Exact 59.94 Hz", "set": { "frame_timing": "exact" } }
+      ],
+      "defaults": { "frame_timing": "display" }
+    },
+    {
+      "id": "latency",
+      "label": "Presentation Latency",
+      "help": "Low latency reduces frame queuing on Windows Vulkan swapchains.",
+      "group": "Performance",
+      "advanced": true,
+      "choices": [
+        { "label": "Standard", "set": { "latency": "standard" } },
+        { "label": "Low", "set": { "latency": "low" } }
+      ],
+      "defaults": { "latency": "standard" }
+    },
+    {
+      "id": "volume",
+      "label": "Master Volume",
+      "help": "Overall audio output level (0-100%).",
+      "group": "Sound",
+      "slider": {
+        "key": "volume",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "format": "%d"
+      },
+      "defaults": { "volume": "100" }
+    },
+    {
+      "id": "clip",
+      "label": "Loud Sounds",
+      "help": "Original matches console hard clipping; Softened applies soft saturation.",
+      "group": "Sound",
+      "choices": [
+        { "label": "Original", "set": { "clip": "hard" } },
+        { "label": "Softened", "set": { "clip": "soft" } }
+      ],
+      "defaults": { "clip": "hard" }
+    },
+    {
+      "id": "rumble",
+      "label": "Rumble Strength",
+      "help": "Controller vibration intensity (0 = off, 100 = full).",
+      "group": "Controls",
+      "slider": {
+        "key": "rumble",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "format": "%d"
+      },
+      "defaults": { "rumble": "100" }
+    }
+  ],
+  "actions": [
+    {
+      "id": "open_mods",
+      "label": "Open Mods Folder",
+      "help": "Open the directory where mod packages are loaded from.",
+      "open": "mods"
+    },
+    {
+      "id": "open_textures",
+      "label": "Open Textures Folder",
+      "help": "Open the directory for custom replacement texture packs.",
+      "open": "textures"
+    },
+    {
+      "id": "open_saves",
+      "label": "Open Saves & Settings Folder",
+      "help": "Open the directory containing VMU saves and settings.ini.",
+      "open": "saves"
+    }
+  ],
+  "looks": {
+    "graphics": "vulkan"
+  },
+  "system": {
+    "windows": {
+      "version": "10",
+      "graphics": {
+        "vulkan": "1.3"
+      }
+    }
+  }
+}

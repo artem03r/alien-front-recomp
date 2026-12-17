@@ -1,0 +1,165 @@
+/* Alien Front Online PC Recomp — launcher & in-game overlay theme override.
+   Linked after dreamcomp.rcss by MenuUi::load() when present in LAUNCHER_DIR.
+   RmlUi RCSS rules: dp units, 0..255 alpha in rgba(), no unsupported CSS3 properties. */
+
+body {
+	color: #e2e9f2;
+	background-color: #070b12;
+}
+body.ingame {
+	background-color: transparent;
+}
+
+/* ---- banded obsidian & tactical slate backdrop ------------------------------------------------ */
+.b0 { background-color: #04070c; }
+.b1 { background-color: #070d17; }
+.b2 { background-color: #0a1322; }
+.b3 { background-color: #0e1b2e; }
+.b4 { background-color: #13243b; }
+.b5 { background-color: #193548; }
+.b6 { background-color: #08101c; }
+.b7 { background-color: #04070c; }
+
+/* ---- right-hand tactical crest (clears centered #l-title & #l-sub) --------------------------- */
+#art {
+	right: 4%;
+	top: 27%;
+	height: 48%;
+}
+
+/* ---- launcher typography & focus states ----------------------------------------------------- */
+#l-title {
+	color: #f4f8ff;
+}
+#l-sub {
+	color: #5ee2ff;
+}
+.litem {
+	color: #9fb1c9;
+}
+.litem:hover {
+	color: #ffffff;
+}
+.litem:focus {
+	color: #ffffff;
+	background-color: rgba(56, 214, 255, 34);
+}
+#l-disc {
+	color: #7e90a8;
+}
+#l-disc.ok {
+	color: #5ee6a0;
+}
+#l-disc.bad {
+	color: #ff7a70;
+}
+#l-change {
+	color: #7e90a8;
+}
+#version {
+	color: #93a4bc;
+}
+#l-hints {
+	color: #7e90a8;
+}
+
+/* ---- settings panel (pre-game & in-game overlay) -------------------------------------------- */
+#panel {
+	background-color: rgba(7, 11, 18, 248);
+	border: 1dp #1b3146;
+}
+body.ingame #panel {
+	background-color: rgba(7, 11, 18, 232);
+}
+#ptabs {
+	border-bottom: 1dp #1b3146;
+}
+#pdesc {
+	border-left: 1dp #1b3146;
+}
+#pfoot {
+	border-top: 1dp #1b3146;
+}
+.ptab.active {
+	color: #ffffff;
+	border-bottom-color: #38d6ff;
+}
+.ptab:focus {
+	color: #ffffff;
+	background-color: rgba(56, 214, 255, 28);
+}
+.pclose:hover, .pclose:focus {
+	background-color: rgba(56, 214, 255, 38);
+	color: #ffffff;
+}
+
+.prow:focus, .prow.focusable:focus {
+	background-color: rgba(56, 214, 255, 24);
+	border-left-color: #38d6ff;
+}
+.prow.pending .plabel,
+.orow.pending .oname,
+#pending,
+#pdesc-note {
+	color: #7ee4ff;
+}
+.prow.pending .pend,
+.orow.pending .pend {
+	background-color: #38d6ff;
+}
+.prow:focus .chev {
+	color: #38d6ff;
+}
+.pad-player {
+	background-color: #122133;
+	color: #38d6ff;
+}
+.badge {
+	background-color: #19293d;
+	color: #9fb8d4;
+}
+
+.switch {
+	background-color: #1d2b3d;
+}
+.switch.on {
+	background-color: #38d6ff;
+}
+.track {
+	background-color: #1d2b3d;
+}
+.fill {
+	background-color: #38d6ff;
+}
+.inline-button {
+	background-color: #182738;
+}
+.prow:focus .inline-button {
+	background-color: #38d6ff;
+	color: #070b12;
+}
+.mini:focus {
+	background-color: rgba(56, 214, 255, 28);
+	color: #38d6ff;
+}
+
+.button {
+	border-color: #2c435c;
+}
+.button:focus {
+	border-color: #38d6ff;
+	background-color: rgba(56, 214, 255, 28);
+	color: #ffffff;
+}
+.button.attention {
+	border-color: #38d6ff;
+	color: #7ee4ff;
+}
+
+#modal {
+	background-color: rgba(8, 13, 22, 248);
+	border: 1dp #1f374d;
+}
+scrollbarvertical sliderbar {
+	background-color: #1f3347;
+}
