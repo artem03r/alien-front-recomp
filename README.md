@@ -12,7 +12,8 @@ A clean-room static recompilation of **Alien Front Online** (Sega / Wow Entertai
 
 - **Static SH-4 Recompilation:** Translates `1ST_READ.BIN` to native x86-64 C++ via `dreamcomp` and compiles with `clang-cl` + Ninja.
 - **Vulkan 1.3 Renderer:** Hardware-accelerated PowerVR2 (PVR) rendering with 1x–8x internal resolution scaling, expanded widescreen support, and HUD layout anchoring.
-- **RmlUi Launcher & In-Game Overlay:** Custom tactical sci-fi launcher (`--launcher`) and live in-game settings panel (`Escape` / `Select`).
+- **RmlUi Launcher & In-Game Overlay:** Custom tactical sci-fi launcher (`--launcher`) and live in-game Options Menu (`F1` / `Escape` / gamepad `Select`), plus HUD anchor editor (`F2` outlines / `F3` list).
+- **Keyboard, Mouse & Gamepad Support:** Full SDL3 gamepad support plus rebindable Keyboard & Mouse controls (including a one-click **`WASD + Mouse`** preset and Mouse Aim with `Alt+M` mouse capture toggle).
 - **Phase 1 Private Server Redirection:** Supports `server_host` in `settings.ini` to redirect the hardcoded SegaNet lobby IP (`63.251.242.131` at guest RAM `0x8C10B118`) to a community private server IPv4 address (up to 15 characters).
 - **Phase 2 Online & Voice Roadmap:** Planned Katana Modem/BBA HLE-to-Winsock2 bridge and Maple Microphone-to-SDL3 audio capture (see [docs/NETWORKING-PHASE2.md](docs/NETWORKING-PHASE2.md)).
 
@@ -72,6 +73,17 @@ server_host = 127.0.0.1
 ```
 
 Set `server_host = default` (or omit the key) to leave the original IP untouched. Because the inline guest RAM slot at `0x8C10B118` is 16 bytes wide (immediately followed by `/cgi-bin` at `0x8C10B128`), `server_host` must be a valid IPv4/hostname string of at most 15 ASCII characters.
+
+### Controls & Hotkeys
+
+| Input | Action |
+|---|---|
+| `F1` / `Esc` / Gamepad `Select` | Toggle the in-game Options Menu (`General`, `Controls`, `Graphics`, `Sound`, `Mods`) |
+| `F2` / `F3` | Open the in-game HUD anchor editor (`F2` visual outlines, `F3` per-piece list) |
+| `Alt+M` | Toggle relative mouse capture in game when **Mouse aim** is enabled |
+| `Alt+Enter` | Toggle borderless fullscreen |
+
+In **Controls -> Edit Profile -> Keyboard & Mouse**, you can bind individual keyboard keys or mouse buttons (`LMB`, `RMB`, `MMB`, `MOUSE 4`, `MOUSE 5`), enable **Mouse aim** with sensitivity (`25%`–`100%`), or click **`WASD + Mouse`** for a one-click preset (`WASD` movement, `Space`/`LMB` primary fire & A, `Left Shift`/`RMB` B & secondary/brake, mouse steering enabled).
 
 ---
 
