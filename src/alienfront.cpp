@@ -62,6 +62,7 @@ const dreamcomp::PortInfo kInfo = [] {
     p.id = "alienfront";
     p.title = "Alien Front Online";
     p.players = 1;  // 1 local player per console (Maple Port A + VMU/Puru Puru/Microphone)
+    p.show_mods = false;
 
     p.widescreen = &apply_widescreen;
     p.widescreen_anamorphic = true;
