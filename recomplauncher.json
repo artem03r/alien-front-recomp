@@ -7,7 +7,7 @@
     {
       "id": "game",
       "label": "Alien Front Online (USA) disc image (.cue, .gdi, or .chd)",
-      "help": "Supply your own USA Redump disc image (product code MK-51171, v1.001).",
+      "help": "Supply your own USA Redump disc image (product code MK-51171, V1.000).",
       "role": "game",
       "formats": [
         {

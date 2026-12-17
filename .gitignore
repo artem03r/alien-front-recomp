@@ -25,10 +25,15 @@ game/suggested.toml
 # Build output and machine-local state
 build/
 build*/
+dist/
 .dreamcomp/
 .deps/
 shots/
 traces/
+capture-*.vram.regs
+capture-*.ppm
+capture-*.bin
+*.dmp
 *.ppm
 *.log
 CLAUDE.local.md
