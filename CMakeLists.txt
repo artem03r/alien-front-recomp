@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.24)
-project(alien_front_recomp VERSION 0.1.1 LANGUAGES C CXX)
+project(alien_front_recomp VERSION 0.2.0 LANGUAGES C CXX)
 
 # Alien Front Online (Dreamcast) as a native PC port, built with dreamcomp.
 # dreamcomp is the `dreamcomp/` submodule; a local checkout elsewhere can be used instead with

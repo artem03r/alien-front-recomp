@@ -49,3 +49,24 @@ extra = [
 0x8C02A37A = "player_vehicle_input@entry"   # Vehicle::ApplyPlayerInput (local human player only)
 0x8C026EF4 = "vehicle_physics_tick"         # Vehicle::PhysicsTick (vtable[+240], all 4 vehicle subclasses)
 0x8C02AF56 = "vehicle_integrate@exit"       # Vehicle::IntegrateVelocityAndTurnRates (stabilize turret)
+
+# Path A Online Networking: FlashROM ISP config bypass + CModemLink virtual link + NexGenIP BSD sockets -> Winsock2
+0x8C067B24 = "net_load_isp_config@entry"    # FlashROM ISP config reader (populates valid virtual ISP profile)
+0x8C010090 = "net_link_init@entry"          # CModemLink::Init
+0x8C010162 = "net_link_shutdown@entry"      # CModemLink::Shutdown
+0x8C0101F0 = "net_link_poll@entry"          # CModemLink::PollConnect
+0x8C010388 = "net_link_get_server@entry"    # CModemLink::GetServerSockaddr
+0x8C0103EE = "net_link_retry_dns@entry"     # CModemLink::RetryDns
+0x8C010434 = "net_link_get_status@entry"    # CModemLink::GetStatus
+0x8C010470 = "net_link_reset_error@entry"   # CModemLink::ResetError
+0x8C0104AC = "net_link_get_baud@entry"      # CModemLink::GetBaudRate
+0x8C0CA368 = "net_socket@entry"             # NexGenIP socket()
+0x8C0C9CE4 = "net_bind@entry"               # NexGenIP bind()
+0x8C0C9D94 = "net_connect@entry"            # NexGenIP connect()
+0x8C0C9E40 = "net_fcntl@entry"              # NexGenIP fcntl() (variadic ABI: cmd=sp+0, arg=sp+4)
+0x8C0CA310 = "net_setsockopt@entry"         # NexGenIP setsockopt()
+0x8C0C9FA0 = "net_select@entry"             # NexGenIP select()
+0x8C0C9F20 = "net_recvfrom@entry"           # NexGenIP recvfrom()
+0x8C0CA29C = "net_sendto@entry"             # NexGenIP sendto()
+0x8C0C9D4C = "net_close@entry"              # NexGenIP close()
+0x8C0CA40C = "net_getsockname@entry"        # NexGenIP getsockname()

@@ -14,8 +14,8 @@ A clean-room static recompilation of **Alien Front Online** (Sega / Wow Entertai
 - **Vulkan 1.3 Renderer:** Hardware-accelerated PowerVR2 (PVR) rendering with 1x–8x internal resolution scaling, expanded widescreen support, and HUD layout anchoring.
 - **RmlUi Launcher & In-Game Overlay:** Custom tactical sci-fi launcher (`--launcher`) and live in-game Options Menu (`F1` / `Escape` / gamepad `Select`), plus HUD anchor editor (`F2` outlines / `F3` list).
 - **Keyboard, Mouse & Twin-Stick Turret Support:** Full SDL3 gamepad support (with twin-stick Right Stick turret aim) plus rebindable Keyboard & Mouse controls, a one-click **`WASD + Mouse`** preset, and independent 360° world-stabilized turret mouselook (`Alt+M` mouse capture toggle).
-- **Phase 1 Private Server Redirection:** Supports `server_host` in `settings.ini` to redirect the hardcoded SegaNet lobby IP (`63.251.242.131` at guest RAM `0x8C10B118`) to a community private server IPv4 address (up to 15 characters).
-- **Phase 2 Online & Voice Roadmap:** Planned Katana Modem/BBA HLE-to-Winsock2 bridge and Maple Microphone-to-SDL3 audio capture (see [docs/NETWORKING-PHASE2.md](docs/NETWORKING-PHASE2.md)).
+- **Experimental Online Play (Dreamcast Live via Winsock2 HLE):** Routes the hardcoded SegaNet lobby IP (`63.251.242.131` at guest RAM `0x8C10B118`) to **Dreamcast Live** (`146.185.135.179`) by default (configurable via `server_host` in `settings.ini`), bypasses Dreamcast FlashROM ISP and dial-up/PPP initialization, and bridges NexGenIP BSD sockets to native Winsock2 (`ws2_32`) with automatic UDP `7980` NAT hole-punching. See [docs/NETWORKING-PHASE2.md](docs/NETWORKING-PHASE2.md).
+- **Phase 2b Voice Chat Roadmap:** Planned Maple Microphone-to-SDL3 audio capture integration (see [docs/NETWORKING-PHASE2.md](docs/NETWORKING-PHASE2.md)).
 
 ---
 
@@ -64,15 +64,18 @@ When launched standalone, settings and VMU saves are stored at:
 
 When launched through **RecompLauncher**, settings and VMU saves are stored in the launcher-managed `{data}` directory (`--settings {data}/settings.ini`).
 
-### Phase 1 Private Server Redirection (`server_host`)
+### Experimental Online Play (`server_host` & Dreamcast Live)
 
-To point the game away from the retired SegaNet server (`63.251.242.131`) toward a community private server, add or edit `server_host` in `settings.ini`:
+Online Play is included as an **experimental** feature in `v0.2.0` via built-in FlashROM ISP bypass, virtual Dial-Up handoff, native Winsock2 BSD socket HLE (`ws2_32`), and automatic UDP `7980` NAT hole-punching:
 
-```ini
-server_host = 127.0.0.1
-```
-
-Set `server_host = default` (or omit the key) to leave the original IP untouched. Because the inline guest RAM slot at `0x8C10B118` is 16 bytes wide (immediately followed by `/cgi-bin` at `0x8C10B128`), `server_host` must be a valid IPv4/hostname string of at most 15 ASCII characters.
+- **Default Server (Dreamcast Live):** Leaving `server_host` unset or set to `default` routes the SegaNet lobby/ranking host (`0x8C10B118`) to **Dreamcast Live (`146.185.135.179`)**.
+- **Custom Server / Lazy DNS:** Set `server_host` in `settings.ini` to any community IPv4 address or hostname (up to 15 ASCII chars for inline IPv4, or hostnames resolved lazily via `getaddrinfo` when entering Network mode):
+  ```ini
+  server_host = 127.0.0.1
+  ```
+- **Disable Online Redirection:** Set `server_host = offline` (or `disabled`) in `settings.ini` to leave the retail IP untouched and disable the virtual link.
+- **Router / NAT Note (`UDP 7980`):** Just like Flycast and DreamPi for Alien Front Online, strict / Port-Restricted NAT gateways (such as Xfinity gateways) may block Dreamcast Live's inbound match datagrams unless **inbound UDP port `7980`** is forwarded on your router to your PC's LAN IP (and allowed in Windows Firewall). Full-Cone NAT and VPN/mesh networks work automatically via the unified UDP `7980` socket hole-punch.
+- **Diagnostic Trace:** Launch from PowerShell with `$env:AFO_NET_TRACE = "1"` to log link state transitions and TCP/UDP socket traffic.
 
 ### Controls & Hotkeys
 

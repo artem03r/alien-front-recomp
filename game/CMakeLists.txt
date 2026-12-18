@@ -19,3 +19,7 @@ if(IS_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/launcher")
 endif()
 
 dreamcomp_add_port(alienfront ${_afo_port_args})
+
+if(TARGET alienfront_boot AND WIN32)
+  target_link_libraries(alienfront_boot PRIVATE ws2_32)
+endif()
