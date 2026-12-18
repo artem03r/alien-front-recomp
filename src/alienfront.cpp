@@ -101,12 +101,11 @@ void on_port_start(dream::System& sys, dreamcomp::Settings& settings) {
     afo::net::apply_server_ip_patch(sys, settings);
     g_turret = TurretState{};
     g_turret.enabled = settings.get_bool("twin_stick_turret", true);
-    sync_mouse_to_stick(g_turret.enabled);
+    sync_mouse_to_stick(false);
 }
 
 void on_port_vblank(dream::System&, dreamcomp::Settings& settings) {
     g_turret.enabled = settings.get_bool("twin_stick_turret", true);
-    sync_mouse_to_stick(g_turret.enabled);
     if (g_turret.active_ttl > 0) {
         --g_turret.active_ttl;
         if (g_turret.active_ttl == 0) {
@@ -114,6 +113,7 @@ void on_port_vblank(dream::System&, dreamcomp::Settings& settings) {
             g_turret.pending_yaw_delta = 0;
         }
     }
+    sync_mouse_to_stick(g_turret.enabled && g_turret.active_ttl > 0);
 }
 
 const dreamcomp::PortInfo kInfo = [] {
@@ -162,25 +162,30 @@ DC_HOOK_ENTRY(player_vehicle_input) {
     if (m.read32(kGameMgrAddr + kGameMgrInputLockOff) != 0u)
         return false;
 
+    const bool was_active = g_turret.active_ttl > 0;
     g_turret.player_veh = veh;
     g_turret.active_ttl = 2u;
+    sync_mouse_to_stick(true);
 
     auto& hc = dream::host::host_controls();
     if (hc.consume_aim) {
         const auto aim = hc.consume_aim();
-        float delta = 0.0f;
-        if (aim.mouse_aim_active && aim.mouse_dx != 0.0f) {
-            const float bams_per_px =
-                10.0f + (static_cast<float>(std::clamp(aim.mouse_sensitivity, 1, 100)) / 100.0f) *
-                            80.0f;
-            delta -= aim.mouse_dx * bams_per_px;
+        if (was_active) {
+            float delta = 0.0f;
+            if (aim.mouse_aim_active && aim.mouse_dx != 0.0f) {
+                const float bams_per_px =
+                    10.0f +
+                    (static_cast<float>(std::clamp(aim.mouse_sensitivity, 1, 100)) / 100.0f) *
+                        80.0f;
+                delta -= aim.mouse_dx * bams_per_px;
+            }
+            if (aim.rstick_x != 0.0f) {
+                const float rx = std::clamp(aim.rstick_x, -1.0f, 1.0f);
+                const float curved = rx * (0.4f + 0.6f * std::fabs(rx));
+                delta -= curved * 520.0f;
+            }
+            g_turret.pending_yaw_delta += static_cast<std::int32_t>(std::lround(delta));
         }
-        if (aim.rstick_x != 0.0f) {
-            const float rx = std::clamp(aim.rstick_x, -1.0f, 1.0f);
-            const float curved = rx * (0.4f + 0.6f * std::fabs(rx));
-            delta -= curved * 520.0f;
-        }
-        g_turret.pending_yaw_delta += static_cast<std::int32_t>(std::lround(delta));
     }
 
     dreamcomp::write_f32(m, veh + kVehTurretInputOff, 0.0f);
