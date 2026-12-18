@@ -78,7 +78,7 @@ Set `server_host = default` (or omit the key) to leave the original IP untouched
 
 | Input | Action |
 |---|---|
-| `F1` / `Esc` / Gamepad `Select` | Toggle the in-game Options Menu (`General`, `Controls`, `Graphics`, `Sound`, `Mods`) |
+| `F1` / `Esc` / Gamepad `Select` | Toggle the in-game Options Menu (`General`, `Controls`, `Graphics`, `Sound`) |
 | `F2` / `F3` | Open the in-game HUD anchor editor (`F2` visual outlines, `F3` per-piece list) |
 | `Alt+M` | Toggle relative mouse capture in game when **Mouse aim** is enabled |
 | `Alt+Enter` | Toggle borderless fullscreen |

@@ -34,11 +34,14 @@ git commit --amend --reset-author --no-edit
 
 ## 3. Fork & Publish the `dreamcomp` Submodule (CRITICAL)
 
-This port includes two clean-room SH-4 translator fixes on local branch `fix/sh4-delay-slot-targets` (commit `a8dacb8`) inside `dreamcomp/`:
-- `dreamcomp/engine/translator/src/emit/emit.cpp`: evicts premature `blocks_` entries on delay slots (`d + 2` split).
-- `dreamcomp/engine/translator/src/analysis/discover.cpp`: continues function discovery past targeted delay slots (`bt.s` -> `jmp @r0` slot).
+This port includes five clean-room commits on local branch `fix/sh4-delay-slot-targets` inside `dreamcomp/`:
+- SH-4 delay-slot translator fixes (`emit.cpp` `d + 2` block eviction and `discover.cpp` fallthrough past targeted delay slots).
+- Clean-room keyboard + mouse bindings, mouse-aim stick, `WASD + Mouse` preset, and `F1` options overlay hotkey.
+- `PortInfo::show_mods` flag to hide the unused Mods tab.
+- `HostControls::consume_aim` raw mouse delta + deadzone-rescaled gamepad right-stick aim for twin-stick ports.
+- `Window::set_mouse_to_stick(bool)` state reset on menu/gameplay mode transitions.
 
-Because `a8dacb8` is a local commit not yet on upstream `dreamcomp`, **GitHub Actions CI and `git clone --recurse-submodules` will fail** unless you fork `dreamcomp` and push that branch:
+Because these commits live on `fix/sh4-delay-slot-targets` rather than upstream `dreamcomp` `main`, **GitHub Actions CI and `git clone --recurse-submodules` will fail** unless `.gitmodules` points to a fork with that branch pushed:
 
 1. Fork `dreamcomp` on GitHub to `https://github.com/<YOUR_GITHUB_USER>/dreamcomp`.
 2. Push `fix/sh4-delay-slot-targets` to your fork:
@@ -48,14 +51,14 @@ git -C dreamcomp remote add fork https://github.com/<YOUR_GITHUB_USER>/dreamcomp
 git -C dreamcomp push -u fork fix/sh4-delay-slot-targets
 ```
 
-3. Update `.gitmodules` to point `dreamcomp` at your fork URL (`https://github.com/<YOUR_GITHUB_USER>/dreamcomp.git`) so fresh clones and CI fetch `a8dacb8` cleanly:
+3. Update `.gitmodules` to point `dreamcomp` at your fork URL (`https://github.com/<YOUR_GITHUB_USER>/dreamcomp.git`) so fresh clones and CI fetch `fix/sh4-delay-slot-targets` cleanly:
 
 ```powershell
 git config -f .gitmodules submodule.dreamcomp.url https://github.com/<YOUR_GITHUB_USER>/dreamcomp.git
 git submodule sync
 ```
 
-4. *(Optional)* Open an upstream pull request from `<YOUR_GITHUB_USER>/dreamcomp:fix/sh4-delay-slot-targets` (`a8dacb8`) to upstream `dreamcomp` (`test_emit` 14/14 passing, logged in `dreamcomp/docs/engine-changes.md`).
+4. *(Optional)* Open an upstream pull request from `<YOUR_GITHUB_USER>/dreamcomp:fix/sh4-delay-slot-targets` to upstream `dreamcomp` (logged in `dreamcomp/docs/engine-changes.md`).
 
 ---
 
