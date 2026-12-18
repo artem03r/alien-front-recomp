@@ -34,15 +34,16 @@ constexpr std::uint32_t kVehLockTimerOff = 8452u;
 constexpr std::uint32_t kVehAutoDriveFlagOff = 8496u;
 constexpr std::uint32_t kGameMgrAddr = 0x0C2A0380u;
 constexpr std::uint32_t kGameMgrInputLockOff = 396u;
+constexpr std::uint32_t kActiveTtlFrames = 12u;
 
 struct TurretState {
     bool enabled = true;
     bool synced_mouse_to_stick = false;
     bool last_mouse_to_stick = true;
     std::uint32_t player_veh = 0;
+    std::uint32_t guarded_veh = 0;
     std::uint32_t active_ttl = 0;
     bool physics_guard = false;
-    std::uint8_t saved_flags_1575 = 0;
     std::int32_t pending_yaw_delta = 0;
 };
 
@@ -109,7 +110,8 @@ void on_port_vblank(dream::System&, dreamcomp::Settings& settings) {
     if (g_turret.active_ttl > 0) {
         --g_turret.active_ttl;
         if (g_turret.active_ttl == 0) {
-            g_turret.player_veh = 0;
+            if (!g_turret.physics_guard)
+                g_turret.player_veh = 0;
             g_turret.pending_yaw_delta = 0;
         }
     }
@@ -123,6 +125,7 @@ const dreamcomp::PortInfo kInfo = [] {
     p.players = 1;  // 1 local player per console (Maple Port A + VMU/Puru Puru/Microphone)
     p.show_mods = false;
     p.independent_aim = true;
+    p.default_fps = "60";
 
     p.widescreen = &apply_widescreen;
     p.widescreen_anamorphic = true;
@@ -164,7 +167,7 @@ DC_HOOK_ENTRY(player_vehicle_input) {
 
     const bool was_active = g_turret.active_ttl > 0;
     g_turret.player_veh = veh;
-    g_turret.active_ttl = 2u;
+    g_turret.active_ttl = kActiveTtlFrames;
     sync_mouse_to_stick(true);
 
     auto& hc = dream::host::host_controls();
@@ -202,7 +205,7 @@ DC_HOOK_ENTRY(vehicle_physics_tick) {
 
     const std::uint8_t flags = m.read8(veh + kVehFlags1575Off);
     if ((flags & 0x80u) == 0u) {
-        g_turret.saved_flags_1575 = flags;
+        g_turret.guarded_veh = veh;
         g_turret.physics_guard = true;
         m.write8(veh + kVehFlags1575Off, static_cast<std::uint8_t>(flags | 0x80u));
 
@@ -220,14 +223,21 @@ DC_HOOK_ENTRY(vehicle_physics_tick) {
 
 DC_HOOK_EXIT(vehicle_integrate) {
     if (g_turret.physics_guard &&
-        (c.r[4] & 0x1FFFFFFFu) == (g_turret.player_veh & 0x1FFFFFFFu)) {
+        (c.r[4] & 0x1FFFFFFFu) == (g_turret.guarded_veh & 0x1FFFFFFFu)) {
         m.write32(c.r[4] + kVehTurretYawVelOff, 0u);
     }
 }
 
 DC_HOOK_EXIT(vehicle_physics_tick) {
     if (g_turret.physics_guard) {
-        m.write8(g_turret.player_veh + kVehFlags1575Off, g_turret.saved_flags_1575);
+        if (is_valid_vehicle_ptr(g_turret.guarded_veh)) {
+            const std::uint8_t cur = m.read8(g_turret.guarded_veh + kVehFlags1575Off);
+            m.write8(g_turret.guarded_veh + kVehFlags1575Off,
+                     static_cast<std::uint8_t>(cur & ~0x80u));
+        }
+        g_turret.guarded_veh = 0;
         g_turret.physics_guard = false;
+        if (g_turret.active_ttl == 0)
+            g_turret.player_veh = 0;
     }
 }

@@ -85,8 +85,9 @@ Set `server_host = default` (or omit the key) to leave the original IP untouched
 
 In **Controls -> Edit Profile -> Keyboard & Mouse**, you can bind individual keyboard keys or mouse buttons (`LMB`, `RMB`, `MMB`, `MOUSE 4`, `MOUSE 5`), enable **Mouse aim** with sensitivity (`25%`–`100%`), or click **`WASD + Mouse`** for a one-click preset:
 
+- **Default Frame Rate (`60 FPS`):** Defaults to native 60 FPS pacing (`fps = 60`), with 120 FPS / Auto interpolation selectable in Settings.
 - **Twin-Stick / Independent Turret Mouselook (on by default):** `WASD` or the controller Left Stick drives and steers the vehicle chassis (including neutral-steering in place), while **Mouse X** (when **Mouse aim** is On; `Alt+M` toggles capture) or the controller **Right Stick** rotates the turret and camera 360° independently with world stabilization across all vehicles.
-- **Weapons & Utility:** `LMB` / `Space` (primary fire / A), `RMB` / `Left Shift` (secondary fire / B).
+- **Weapons & Utility (`WASD + Mouse` preset):** `LMB` / `Space` (Primary Fire / A), `RMB` / `Left Shift` (Secondary Fire / B), `Z` / `C` (L / R Triggers), `E` / `Q` (X / Y), Arrow Keys (D-Pad), `Enter` (Start).
 - **Classic Dreamcast Aim Mode:** Set `twin_stick_turret = 0` in `settings.ini` (or pass `--set twin_stick_turret=0`) to disable the twin-stick turret hook and revert to classic Dreamcast trigger-based turret rotation.
 
 ---

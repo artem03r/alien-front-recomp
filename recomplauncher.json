@@ -45,7 +45,7 @@
         "scale": "2",
         "aspect": "expanded",
         "fullscreen": "false",
-        "fps": "auto",
+        "fps": "60",
         "frame_timing": "display",
         "latency": "standard",
         "hud_layout": "edges",
@@ -136,7 +136,7 @@
         { "label": "60 FPS", "set": { "fps": "60" } },
         { "label": "120 FPS", "set": { "fps": "120" } }
       ],
-      "defaults": { "fps": "auto" }
+      "defaults": { "fps": "60" }
     },
     {
       "id": "frame_timing",
