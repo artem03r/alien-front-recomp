@@ -93,6 +93,10 @@ In **Controls -> Edit Profile -> Keyboard & Mouse**, you can bind individual key
 - **Weapons & Utility (`WASD + Mouse` preset):** `LMB` / `Space` (Primary Fire / A), `RMB` / `Left Shift` (Secondary Fire / B), `Z` / `C` (L / R Triggers), `E` / `Q` (X / Y), Arrow Keys (D-Pad), `Enter` (Start).
 - **Classic Dreamcast Aim Mode:** Set `twin_stick_turret = 0` in `settings.ini` (or pass `--set twin_stick_turret=0`) to disable the twin-stick turret hook and revert to classic Dreamcast trigger-based turret rotation.
 
+### Release Notes (`v0.2.1`)
+
+- **Fixed close-camera shadow volume flickering / half-screen darkening:** Switched closed opaque modifier volumes (`ModVol::Xor`) in the Vulkan renderer from Z-pass (`VK_COMPARE_OP_GREATER`) to Z-fail (`VK_COMPARE_OP_LESS_OR_EQUAL`, matching PowerVR2 ISP behavior), cleared multi-header `Inclusion`/`Exclusion` stencil bits cull-free (`VK_CULL_MODE_NONE`), and clamped/discarded negative `1/w` depth writes in `modvol.frag`. Set `DREAM_MODVOL_ZPASS=1` only for A/B debugging.
+
 ---
 
 ## Clean-Room Policy & Verification
