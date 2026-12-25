@@ -39,9 +39,16 @@ dest = 0x8C000600
 
 [functions]
 # Indirect call targets reached during 1800-frame boot report (--suggest-config round 1)
+# plus static SH-4 function-table sweep & soak audit (v0.2.2).
 extra = [
   0x0C09C1EC,  # called 1 time
   0x0C09C202,  # called 1 time
+  0x0C03EB28,  # vtable callback (refs 0x0C1E5AC4, 0x0C1E5C5C, 0x0C1E5E84)
+  0x0C03F308,  # vtable callback (refs 0x0C1E5AD4, 0x0C1E5C6C, 0x0C1E5E94; hit 600x in attract)
+  0x0C040DF0,  # vtable callback (refs 0x0C1E571C, 0x0C1E5CD4, 0x0C1E5F8C)
+  0x0C041754,  # vtable callback (refs 0x0C1E5724, 0x0C1E5CDC, 0x0C1E5F94)
+  0x0C0A69F2,  # standalone mova-prologue callback (refs 0x0C0A6854, 0x0C0A69B8)
+  0x0C0BF23C,  # standalone mova leaf function (hit in attract + online)
 ]
 
 # [hooks]: see dreamcomp/docs/HOOKS.md.

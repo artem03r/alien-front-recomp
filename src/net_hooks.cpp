@@ -578,7 +578,9 @@ DC_HOOK_ENTRY(net_load_isp_config) {
     std::string server_label = "146.185.135.179";
     {
         std::lock_guard<std::mutex> lock(afo::net::g_net.mutex);
-        if (!afo::net::g_net.configured_host.empty())
+        if (afo::net::g_net.disabled)
+            server_label = "OFFLINE";
+        else if (!afo::net::g_net.configured_host.empty())
             server_label = afo::net::g_net.configured_host;
     }
 

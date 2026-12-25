@@ -93,6 +93,13 @@ In **Controls -> Edit Profile -> Keyboard & Mouse**, you can bind individual key
 - **Weapons & Utility (`WASD + Mouse` preset):** `LMB` / `Space` (Primary Fire / A), `RMB` / `Left Shift` (Secondary Fire / B), `Z` / `C` (L / R Triggers), `E` / `Q` (X / Y), Arrow Keys (D-Pad), `Enter` (Start).
 - **Classic Dreamcast Aim Mode:** Set `twin_stick_turret = 0` in `settings.ini` (or pass `--set twin_stick_turret=0`) to disable the twin-stick turret hook and revert to classic Dreamcast trigger-based turret rotation.
 
+### Release Notes (`v0.2.2`)
+
+- **Fixed `16:9` / `21:9` minimap alignment (`TA_USER_CLIP`):** Added opt-in `PortInfo::HudRule::clip_rects` in `dreamcomp` to remap sub-screen scissor rectangles around the 4:3 centre alongside anamorphic projection. Enabled `polygons = true`, `packed_polygons_only = true`, `allow_edges = false`, and `clip_rects = true` so the 3D radar map, backdrop, and unit arrows sit pixel-flush inside the green wireframe box across `16:9` and `21:9` (`3440:1440`) without double-squeezing `CHOOSE VEHICLE` 3D bevel frames.
+- **Upgraded `dreamcomp` (`fe9fbea`+):** Includes `128M` OIT node pool (clamped to `maxStorageBufferRange / 16`), `64` fragments/px, `ALWAYS`-depth OIT fix (verified clean at `6x` `5120x2880`), `Live::retarget()` resize-crash fix, and `--settings`-adjacent `vmu_a1.bin`.
+- **100% static function coverage (`1ST_READ.BIN`):** Added all `6` missing callbacks/leaf functions (`0x0C03EB28`, `0x0C03F308`, `0x0C040DF0`, `0x0C041754`, `0x0C0A69F2`, `0x0C0BF23C`) to `game/alienfront.toml` `[functions].extra`; `0` untranslated indirect calls across all soak scenarios.
+- **Offline `DIAL-UP` label:** Shows `OFFLINE` on the `DIAL-UP` screen when `server_host=offline`/`disabled` instead of displaying the default Dreamcast Live IP.
+
 ### Release Notes (`v0.2.1`)
 
 - **Fixed close-camera shadow volume flickering / half-screen darkening:** Switched closed opaque modifier volumes (`ModVol::Xor`) in the Vulkan renderer from Z-pass (`VK_COMPARE_OP_GREATER`) to Z-fail (`VK_COMPARE_OP_LESS_OR_EQUAL`, matching PowerVR2 ISP behavior), cleared multi-header `Inclusion`/`Exclusion` stencil bits cull-free (`VK_CULL_MODE_NONE`), and clamped/discarded negative `1/w` depth writes in `modvol.frag`. Set `DREAM_MODVOL_ZPASS=1` only for A/B debugging.

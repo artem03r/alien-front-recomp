@@ -137,8 +137,11 @@ const dreamcomp::PortInfo kInfo = [] {
     p.hud.min_shared = 2;
     p.hud.overlay_z = 1000.0f;
     p.hud.full_width = 600.0f;
-    p.hud.polygons = false;
+    p.hud.polygons = true;
+    p.hud.packed_polygons_only = true;
     p.hud.backdrop_cover = 0.6f;
+    p.hud.allow_edges = false;
+    p.hud.clip_rects = true;
 
     p.on_start = &on_port_start;
     p.on_vblank = &on_port_vblank;
