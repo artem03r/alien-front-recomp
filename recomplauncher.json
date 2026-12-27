@@ -3,6 +3,7 @@
   "format": 1,
   "name": "Alien Front Online: Recompiled",
   "repo": "artem03r/alien-front-recomp",
+  "retroachievements": true,
   "inputs": [
     {
       "id": "game",
