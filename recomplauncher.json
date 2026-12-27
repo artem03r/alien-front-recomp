@@ -22,6 +22,7 @@
   ],
   "start": {
     "program": ["alien-front-recomp.exe"],
+    "opens": "game",
     "args": [
       "--disc",
       "{input:game}",
@@ -46,6 +47,9 @@
         "aspect": "expanded",
         "fullscreen": "false",
         "fps": "60",
+        "smaa": "false",
+        "ssao": "false",
+        "hd_ui_upscale": "false",
         "frame_timing": "display",
         "latency": "standard",
         "hud_layout": "edges",
@@ -127,16 +131,37 @@
       "defaults": { "hud_layout": "edges" }
     },
     {
-      "id": "fps",
-      "label": "Frame Rate",
-      "help": "Target output frame rate (takes effect on next start).",
-      "group": "Performance",
+      "id": "smaa",
+      "label": "SMAA Anti-Aliasing",
+      "help": "Optional 3-pass SMAA 1x post-process anti-aliasing. Off by default for native console accuracy.",
+      "group": "Graphics",
       "choices": [
-        { "label": "Auto", "set": { "fps": "auto" } },
-        { "label": "60 FPS", "set": { "fps": "60" } },
-        { "label": "120 FPS", "set": { "fps": "120" } }
+        { "label": "Off", "set": { "smaa": "false" } },
+        { "label": "On", "set": { "smaa": "true" } }
       ],
-      "defaults": { "fps": "60" }
+      "defaults": { "smaa": "false" }
+    },
+    {
+      "id": "ssao",
+      "label": "Ambient Occlusion (SSAO)",
+      "help": "Optional subtle screen-space ambient occlusion on opaque 3D geometry with HUD and skybox masking. Off by default.",
+      "group": "Graphics",
+      "choices": [
+        { "label": "Off", "set": { "ssao": "false" } },
+        { "label": "On", "set": { "ssao": "true" } }
+      ],
+      "defaults": { "ssao": "false" }
+    },
+    {
+      "id": "hd_ui_upscale",
+      "label": "HD UI Texture Upscaling",
+      "help": "Optional clean-room edge-directed 2x/4x upscaling for eligible 2D HUD, menu, and font textures on upload. Off by default.",
+      "group": "Graphics",
+      "choices": [
+        { "label": "Off", "set": { "hd_ui_upscale": "false" } },
+        { "label": "On", "set": { "hd_ui_upscale": "true" } }
+      ],
+      "defaults": { "hd_ui_upscale": "false" }
     },
     {
       "id": "frame_timing",
