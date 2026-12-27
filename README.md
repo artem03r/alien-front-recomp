@@ -2,12 +2,13 @@
 
 [![Get it on RecompLauncher](docs/screenshots/recomplauncher-badge.svg)](https://recomplauncher.com/)
 
-A native Windows x64 PC port of Wow Entertainment's Dreamcast vehicular combat shooter: fight across Washington D.C. and arena maps with true 16:9 and 21:9 widescreen, high-resolution Vulkan rendering with per-pixel translucency and fixed shadow volumes, twin-stick and 360° mouselook turret aiming, and experimental online play routed to Dreamcast Live.
+A native Windows x64 PC port of Wow Entertainment's Dreamcast vehicular combat shooter: fight across Washington D.C. and arena maps with true 16:9 and 21:9 widescreen, high-resolution Vulkan rendering with per-pixel translucency, fixed shadow volumes, and opt-in SMAA/SSAO/HD UI upscaling, optional casual RetroAchievements, twin-stick and 360° mouselook turret aiming, and experimental online play routed to Dreamcast Live.
 
 | | |
 | --- | --- |
 | ![Capitol battle in widescreen](docs/screenshots/capitol.jpg) | ![Pool combat with tanks and explosions](docs/screenshots/pool-combat.jpg) |
-| ![Mech clash in city arena](docs/screenshots/mech-clash.jpg) | |
+| ![Mech clash in city arena](docs/screenshots/mech-clash.jpg) | ![Built-in desktop launcher](docs/screenshots/launcher.jpg) |
+| ![Graphics tab with opt-in SMAA, SSAO, and HD UI upscaling](docs/screenshots/graphics-enhancements.jpg) | ![Achievements tab with casual RetroAchievements sign-in](docs/screenshots/retroachievements.jpg) |
 
 > [!IMPORTANT]
 > **No copyrighted game data is included in this repository or its releases.**
@@ -17,7 +18,9 @@ A native Windows x64 PC port of Wow Entertainment's Dreamcast vehicular combat s
 
 - **True `16:9` / `21:9` widescreen with aligned radar** — Expands the battlefield view horizontally while keeping the 3D radar minimap, backdrop, and unit arrows aligned inside the HUD box across `16:9` and `21:9` ultrawide displays.
 - **High-resolution Vulkan rendering** — Scale internal resolution from `1x` (480p) up to `8x` (3840p) with hardware-accelerated PowerVR2 rendering, per-pixel order-independent transparency (OIT), and accurate close-camera shadow volumes.
-- **Crisp 60 FPS default** — Defaults to native 60 FPS pacing with no frame blending, plus optional **Auto** and **120 FPS** output modes.
+- **Opt-in Graphics enhancements (default Off)** — Enable **SMAA 1x** anti-aliasing, depth-based **SSAO**, and clean-room **HD UI texture upscaling** live from the compact **Graphics** tab without changing stock rendering by default.
+- **Crisp native pacing** — Runs at the original 60 FPS Dreamcast cadence with no forced frame blending, plus selectable **Match display** or **Exact 59.94 Hz** frame timing.
+- **RetroAchievements (Casual / Softcore mode, opt-in)** — Connects directly to [RetroAchievements GameID 3494](https://retroachievements.org/game/3494) (`MK-51171` V1.000) via `elripalda/RecompAchievements` and `rcheevos`. Off by default (zero network traffic and zero frame overhead when disabled), token-only sign-in (never saves plaintext passwords to `settings.ini`), and non-blocking corner unlock toasts.
 - **Twin-stick & 360° turret mouselook** — Drive and steer the chassis with `WASD` or the Left Stick while rotating the turret and camera 360° independently with Mouse X or the Right Stick (world-stabilized across vehicles). Switch back to **Classic** Dreamcast trigger aiming at any time.
 - **Experimental online play (Dreamcast Live)** — Bypasses Dreamcast dial-up/ISP setup and bridges game networking directly to native Winsock2 sockets with automatic UDP `7980` NAT hole-punching, routed to **Dreamcast Live** by default or any custom `server_host` (or `offline`).
 - **Built-in tactical launcher, overlay & VMU saves** — Configure graphics, sound, and controls from the desktop launcher or live inside the game (`F1` / `Esc` / `Select`), with automatic VMU save persistence.
@@ -26,7 +29,7 @@ A native Windows x64 PC port of Wow Entertainment's Dreamcast vehicular combat s
 
 ### Option 1: RecompLauncher (Recommended)
 
-Install and manage updates automatically through [RecompLauncher](https://recomplauncher.com/). The repository includes a verified [recomplauncher.json](recomplauncher.json) manifest — point it at your USA `MK-51171` disc image and press Play.
+Install and manage updates automatically through [RecompLauncher](https://recomplauncher.com/). The repository includes a verified [recomplauncher.json](recomplauncher.json) manifest configured to launch straight into the game (`"opens": "game"`) with `"retroachievements": true` — point it at your USA `MK-51171` disc image and press Play.
 
 ### Option 2: Standalone release
 
@@ -47,7 +50,7 @@ When launched through RecompLauncher, settings and saves stay inside the launche
 
 | Input | Action |
 | --- | --- |
-| `F1` / `Esc` / Gamepad `Select` | Open the in-game Options Menu (`General`, `Controls`, `Graphics`, `Sound`) |
+| `F1` / `Esc` / Gamepad `Select` | Open the in-game Options Menu (`General`, `Controls`, `Graphics`, `Sound`, `Achievements`) |
 | `Alt+M` | Toggle mouse capture in game when **Mouse aim** is enabled |
 | `Alt+Enter` | Toggle borderless fullscreen |
 | `F2` / `F3` | Open the in-game HUD anchor editor (`F2` outlines, `F3` list) |
@@ -110,7 +113,7 @@ This repository enforces strict clean-room hygiene via `.gitignore`, a local pre
 
 ## Credits and license
 
-Built on [dreamcomp](https://github.com/artem03r/dreamcomp) and the Dreamcast static recompilation ecosystem. Thanks to upstream contributors and testers for bug reports and gameplay feedback.
+Built on [dreamcomp](https://github.com/artem03r/dreamcomp) and the Dreamcast static recompilation ecosystem. Thanks to upstream contributors and testers for bug reports and gameplay feedback. RetroAchievements support powered by RetroAchievements (`retroachievements.org`) via `elripalda/RecompAchievements` and `rcheevos`.
 
 AI-assisted coding tools were used during development. The project uses automated soak sweeps, audio analysis, unit tests, and gameplay captures to verify behavior.
 
